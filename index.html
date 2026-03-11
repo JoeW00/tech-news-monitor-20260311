@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科技新聞監測 — 2026-03-11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFAF8;
+  --surface:#fff;
+  --ink:#1a1a1a;
+  --ink-secondary:#555;
+  --ink-tertiary:#888;
+  --accent:#E8392B;
+  --accent-glow:rgba(232,57,43,.08);
+  --blue:#2563EB;
+  --teal:#0D9488;
+  --amber:#D97706;
+  --border:#e5e5e5;
+  --border-light:#f0f0f0;
+  --radius:12px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06);
+  --shadow-md:0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+  --font-display:'Noto Sans TC','Playfair Display',Georgia,serif;
+  --font-body:'Noto Sans TC','Inter',system-ui,sans-serif;
+  --font-en:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --space-section:clamp(48px,6vw,80px);
+  --max-w:1120px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ─── Masthead ─── */
+.masthead{
+  background:#0F1114;
+  color:#fff;
+  text-align:center;
+  padding:clamp(40px,6vw,72px) 24px clamp(32px,5vw,56px);
+  position:relative;
+  overflow:hidden;
+}
+.masthead::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 40%,rgba(232,57,43,.12),transparent),
+    radial-gradient(ellipse 50% 60% at 80% 60%,rgba(37,99,235,.1),transparent);
+  pointer-events:none;
+}
+.masthead-eyebrow{
+  font-family:var(--font-mono);
+  font-size:clamp(.7rem,.8vw,.8rem);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+  margin-bottom:12px;
+}
+.masthead h1{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(1.8rem,5vw,3.2rem);
+  line-height:1.2;
+  letter-spacing:.02em;
+  position:relative;
+}
+.masthead h1 span{color:var(--accent)}
+.masthead-meta{
+  margin-top:16px;
+  font-size:clamp(.8rem,.9vw,.9rem);
+  color:rgba(255,255,255,.55);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;
+}
+.masthead-stat{
+  display:inline-flex;align-items:center;gap:6px;
+}
+.masthead-stat .dot{
+  width:7px;height:7px;border-radius:50%;
+}
+.dot--ok{background:#22C55E}
+.dot--warn{background:#F59E0B}
+
+/* ─── Nav / TOC ─── */
+.toc-bar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.toc-bar::-webkit-scrollbar{display:none}
+.toc-inner{
+  max-width:var(--max-w);margin:0 auto;
+  display:flex;align-items:center;gap:0;
+  padding:0 16px;
+  white-space:nowrap;
+}
+.toc-inner a{
+  display:block;padding:12px 14px;
+  font-size:.78rem;font-weight:600;
+  color:var(--ink-tertiary);
+  text-decoration:none;
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+  flex-shrink:0;
+}
+.toc-inner a:hover,.toc-inner a.active{
+  color:var(--ink);border-bottom-color:var(--accent);
+}
+.toc-inner a.toc-themes{color:var(--accent);font-weight:700}
+
+/* ─── Main ─── */
+.container{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0 clamp(16px,3vw,24px);
+}
+
+/* ─── Source Section ─── */
+.source-section{
+  padding-top:var(--space-section);
+  padding-bottom:24px;
+  border-bottom:1px solid var(--border);
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .5s ease forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+.source-header{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;
+  margin-bottom:20px;
+}
+.source-name{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(1.3rem,2.5vw,1.7rem);
+  line-height:1.3;
+}
+.source-url{
+  font-size:.78rem;
+  color:var(--ink-tertiary);
+  font-family:var(--font-mono);
+  word-break:break-all;
+}
+.source-badge{
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:20px;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.badge--paywall{background:#FEF3C7;color:#92400E}
+.badge--inactive{background:#F3F4F6;color:#6B7280}
+.badge--chinese{background:#DBEAFE;color:#1E40AF}
+.badge--limited{background:#FEE2E2;color:#991B1B}
+.badge--community{background:#D1FAE5;color:#065F46}
+.source-note{
+  font-size:.85rem;color:var(--ink-secondary);
+  margin-bottom:20px;line-height:1.7;
+  padding:12px 16px;
+  background:var(--border-light);
+  border-radius:8px;
+}
+
+/* ─── Article List ─── */
+.article-list{list-style:none;counter-reset:article}
+.article-item{
+  counter-increment:article;
+  padding:10px 0 10px 0;
+  border-bottom:1px solid var(--border-light);
+  display:flex;gap:12px;align-items:baseline;
+  transition:background .15s;
+}
+.article-item:last-child{border-bottom:none}
+.article-item:hover{background:rgba(0,0,0,.015);border-radius:6px;padding-left:4px;padding-right:4px}
+.article-num{
+  flex-shrink:0;
+  width:28px;
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--ink-tertiary);
+  text-align:right;
+  padding-top:2px;
+}
+.article-num::after{content:counter(article)}
+.article-body{flex:1;min-width:0}
+.article-title{
+  font-weight:600;
+  font-size:clamp(.88rem,1vw,.95rem);
+  line-height:1.6;
+}
+.article-title a{
+  color:var(--ink);text-decoration:none;
+  background-image:linear-gradient(var(--accent),var(--accent));
+  background-position:0 100%;background-repeat:no-repeat;
+  background-size:0% 1.5px;
+  transition:background-size .3s cubic-bezier(.4,0,.2,1);
+}
+.article-title a:hover{background-size:100% 1.5px;color:var(--accent)}
+.article-orig{
+  font-family:var(--font-en);
+  font-size:.75rem;
+  color:var(--ink-tertiary);
+  margin-top:1px;
+  line-height:1.4;
+  font-style:italic;
+}
+.article-meta{
+  font-size:.8rem;color:var(--ink-tertiary);margin-top:2px;
+  line-height:1.5;
+}
+
+/* ─── Most Popular sidebar ─── */
+.popular-list{
+  margin-top:16px;
+  padding:14px 18px;
+  background:linear-gradient(135deg,#FAFAF8,#F5F5F0);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+.popular-list h4{
+  font-size:.72rem;font-weight:700;
+  letter-spacing:.12em;
+  color:var(--ink-tertiary);margin-bottom:10px;
+}
+.popular-list ul{list-style:none}
+.popular-list li{
+  padding:5px 0;font-size:.85rem;
+  border-bottom:1px solid var(--border-light);
+  line-height:1.7;
+}
+.popular-list li:last-child{border-bottom:none}
+.popular-list a{
+  color:var(--blue);text-decoration:none;font-weight:500;
+}
+.popular-list a:hover{text-decoration:underline}
+.popular-list .orig{font-family:var(--font-en);font-size:.75rem;color:var(--ink-tertiary);font-style:italic;display:block}
+
+/* ─── Tool Grid ─── */
+.tool-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
+  gap:12px;
+}
+.tool-card{
+  padding:14px 16px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:box-shadow .2s,transform .2s;
+}
+.tool-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.tool-card-label{
+  font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;
+  color:var(--teal);margin-bottom:6px;
+}
+.tool-card-items{font-size:.85rem;color:var(--ink-secondary);line-height:1.6}
+
+/* ─── Key Themes ─── */
+.themes-section{
+  padding:var(--space-section) 0 clamp(40px,6vw,80px);
+}
+.themes-title{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(1.5rem,3vw,2rem);
+  margin-bottom:32px;
+  display:flex;align-items:center;gap:12px;
+}
+.themes-title::before{
+  content:'';display:block;width:4px;height:1.2em;
+  background:var(--accent);border-radius:2px;flex-shrink:0;
+}
+.theme-group{margin-bottom:32px}
+.theme-group h3{
+  font-size:clamp(.95rem,1.2vw,1.1rem);
+  font-weight:800;
+  letter-spacing:.04em;
+  padding-bottom:8px;
+  margin-bottom:14px;
+  border-bottom:2px solid var(--ink);
+  display:inline-block;
+}
+.theme-group ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.theme-group li{
+  font-size:.9rem;line-height:1.7;
+  padding-left:18px;position:relative;
+}
+.theme-group li::before{
+  content:'';position:absolute;left:0;top:10px;
+  width:8px;height:8px;border-radius:50%;
+}
+.theme-ai li::before{background:var(--accent)}
+.theme-hw li::before{background:var(--blue)}
+.theme-dev li::before{background:var(--teal)}
+.theme-sci li::before{background:var(--amber)}
+.theme-biz li::before{background:#8B5CF6}
+.theme-mem li::before{background:#1a1a1a}
+.theme-group li strong{font-weight:700}
+.theme-group li .src{
+  color:var(--ink-tertiary);font-size:.78rem;
+}
+
+/* ─── Footer ─── */
+footer{
+  text-align:center;
+  padding:32px 24px 48px;
+  font-size:.78rem;
+  color:var(--ink-tertiary);
+  border-top:1px solid var(--border);
+}
+
+/* ─── Responsive ─── */
+@media(max-width:640px){
+  .toc-inner a{padding:10px 10px;font-size:.72rem}
+  .source-header{flex-direction:column;gap:4px}
+  .article-item{gap:8px}
+  .article-num{width:22px}
+}
+
+/* ─── Staggered animation ─── */
+.source-section:nth-child(1){animation-delay:.05s}
+.source-section:nth-child(2){animation-delay:.1s}
+.source-section:nth-child(3){animation-delay:.15s}
+.source-section:nth-child(4){animation-delay:.2s}
+.source-section:nth-child(5){animation-delay:.25s}
+.source-section:nth-child(6){animation-delay:.3s}
+.source-section:nth-child(7){animation-delay:.35s}
+.source-section:nth-child(8){animation-delay:.4s}
+.source-section:nth-child(9){animation-delay:.45s}
+.source-section:nth-child(10){animation-delay:.5s}
+.source-section:nth-child(11){animation-delay:.55s}
+.source-section:nth-child(12){animation-delay:.6s}
+.source-section:nth-child(13){animation-delay:.65s}
+
+/* ─── Article Tags ─── */
+.article-tags{display:inline-flex;flex-wrap:wrap;gap:3px;margin-left:6px;vertical-align:middle}
+.article-tag{
+  display:inline-block;
+  padding:1px 7px;
+  border-radius:10px;
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  line-height:1.7;
+  white-space:nowrap;
+  vertical-align:middle;
+  position:relative;
+  top:-1px;
+}
+.tag--ai{background:#FEE2E2;color:#991B1B}
+.tag--opensource{background:#D1FAE5;color:#065F46}
+.tag--security{background:#FEF3C7;color:#92400E}
+.tag--hardware{background:#E0E7FF;color:#3730A3}
+.tag--space{background:#DDD6FE;color:#5B21B6}
+.tag--business{background:#FFEDD5;color:#9A3412}
+.tag--acquisition{background:#FCE7F3;color:#BE185D}
+.tag--legal{background:#F3E8FF;color:#6B21A8}
+.tag--dev{background:#DBEAFE;color:#1E40AF}
+.tag--cloud{background:#CFFAFE;color:#155E75}
+.tag--science{background:#CCFBF1;color:#134E4A}
+.tag--health{background:#BBF7D0;color:#047857}
+.tag--robotics{background:#E0F2FE;color:#075985}
+.tag--gaming{background:#FEF08A;color:#78350F}
+.tag--media{background:#FEF3C7;color:#A16207}
+.tag--policy{background:#EDE9FE;color:#7C3AED}
+
+/* ─── Tag Overview Panel ─── */
+.tag-overview{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:clamp(28px,4vw,44px) clamp(16px,3vw,24px) 0;
+}
+.tag-overview-header{
+  display:flex;align-items:baseline;gap:12px;margin-bottom:18px;
+}
+.tag-overview-title{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(1.1rem,1.8vw,1.35rem);
+  display:flex;align-items:center;gap:10px;
+}
+.tag-overview-title::before{
+  content:'';display:block;width:4px;height:1em;
+  background:var(--accent);border-radius:2px;flex-shrink:0;
+}
+.tag-overview-subtitle{
+  font-size:.78rem;color:var(--ink-tertiary);
+  font-family:var(--font-mono);
+}
+.tag-cloud{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px 6px 12px;
+  border-radius:20px;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  cursor:pointer;
+  transition:transform .2s cubic-bezier(.4,0,.2,1),box-shadow .2s;
+  text-decoration:none;
+  border:1.5px solid transparent;
+  position:relative;
+}
+.tag-pill:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.tag-pill:active{transform:translateY(0)}
+.tag-pill .tag-count{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:22px;height:22px;
+  padding:0 6px;
+  border-radius:11px;
+  font-size:.7rem;
+  font-weight:800;
+  font-family:var(--font-en);
+  font-variant-numeric:tabular-nums;
+  background:rgba(0,0,0,.1);
+  line-height:1;
+}
+/* Per-tag pill colors */
+.pill--ai{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+.pill--ai .tag-count{background:rgba(153,27,27,.13)}
+.pill--dev{background:#DBEAFE;color:#1E40AF;border-color:#BFDBFE}
+.pill--dev .tag-count{background:rgba(30,64,175,.1)}
+.pill--hardware{background:#E0E7FF;color:#3730A3;border-color:#C7D2FE}
+.pill--hardware .tag-count{background:rgba(55,48,163,.1)}
+.pill--cloud{background:#CFFAFE;color:#155E75;border-color:#A5F3FC}
+.pill--cloud .tag-count{background:rgba(21,94,117,.1)}
+.pill--business{background:#FFEDD5;color:#9A3412;border-color:#FED7AA}
+.pill--business .tag-count{background:rgba(154,52,18,.1)}
+.pill--policy{background:#EDE9FE;color:#7C3AED;border-color:#DDD6FE}
+.pill--policy .tag-count{background:rgba(124,58,237,.1)}
+.pill--acquisition{background:#FCE7F3;color:#BE185D;border-color:#FBCFE8}
+.pill--acquisition .tag-count{background:rgba(190,24,93,.1)}
+.pill--science{background:#CCFBF1;color:#134E4A;border-color:#99F6E4}
+.pill--science .tag-count{background:rgba(19,78,74,.1)}
+.pill--opensource{background:#D1FAE5;color:#065F46;border-color:#A7F3D0}
+.pill--opensource .tag-count{background:rgba(6,95,70,.1)}
+.pill--security{background:#FEF3C7;color:#92400E;border-color:#FDE68A}
+.pill--security .tag-count{background:rgba(146,64,14,.1)}
+.pill--legal{background:#F3E8FF;color:#6B21A8;border-color:#E9D5FF}
+.pill--legal .tag-count{background:rgba(107,33,168,.1)}
+.pill--space{background:#DDD6FE;color:#5B21B6;border-color:#C4B5FD}
+.pill--space .tag-count{background:rgba(91,33,182,.1)}
+.pill--gaming{background:#FEF08A;color:#78350F;border-color:#FDE047}
+.pill--gaming .tag-count{background:rgba(120,53,15,.1)}
+.pill--robotics{background:#E0F2FE;color:#075985;border-color:#BAE6FD}
+.pill--robotics .tag-count{background:rgba(7,89,133,.1)}
+.pill--health{background:#BBF7D0;color:#047857;border-color:#86EFAC}
+.pill--health .tag-count{background:rgba(4,120,87,.12)}
+.pill--media{background:#FEF3C7;color:#A16207;border-color:#FDE68A}
+.pill--media .tag-count{background:rgba(161,98,7,.1)}
+
+/* Divider line below tag overview */
+.tag-overview-divider{
+  max-width:var(--max-w);margin:0 auto;
+  padding:0 clamp(16px,3vw,24px);
+}
+.tag-overview-divider hr{
+  border:none;border-top:1px solid var(--border);
+  margin-top:clamp(24px,3vw,36px);
+}
+
+@media(max-width:640px){
+  .tag-cloud{gap:6px}
+  .tag-pill{padding:5px 10px 5px 9px;font-size:.75rem;gap:4px}
+  .tag-pill .tag-count{min-width:18px;height:18px;font-size:.62rem;padding:0 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ Masthead ═══════ -->
+<header class="masthead">
+  <div class="masthead-eyebrow">每日科技情報簡報</div>
+  <h1>科技新聞<span>監測</span></h1>
+  <div class="masthead-meta">
+    <span class="masthead-stat">2026-03-11 UTC+8</span>
+    <span class="masthead-stat"><span class="dot dot--ok"></span> 12 個來源正常</span>
+    <span class="masthead-stat"><span class="dot dot--warn"></span> 1 個受限</span>
+    <span class="masthead-stat">共 13 個來源</span>
+  </div>
+</header>
+
+<!-- ═══════ TOC Bar ═══════ -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#themes" class="toc-themes">今日焦點</a>
+    <a href="#hackernews">HN</a>
+    <a href="#stratechery">Stratechery</a>
+    <a href="#benedict">Evans</a>
+    <a href="#theinformation">The Info</a>
+    <a href="#pragmatic">務實工程師</a>
+    <a href="#highscalability">高擴展性</a>
+    <a href="#pwl">PWL</a>
+    <a href="#latentspace">Latent</a>
+    <a href="#neuron">Neuron</a>
+    <a href="#mittr">MIT TR</a>
+    <a href="#arstechnica">Ars</a>
+    <a href="#bnext">數位時代</a>
+    <a href="#technice">科技島</a>
+  </div>
+</nav>
+
+<!-- ═══════ Tag Overview ═══════ -->
+<div class="tag-overview">
+  <div class="tag-overview-header">
+    <h2 class="tag-overview-title">主題總覽</h2>
+    <span class="tag-overview-subtitle">16 個分類 · 165 則標記</span>
+  </div>
+  <div class="tag-cloud">
+    <a class="tag-pill pill--ai" href="#" data-tag="ai"><span>AI</span><span class="tag-count">46</span></a>
+    <a class="tag-pill pill--dev" href="#" data-tag="dev"><span>開發</span><span class="tag-count">21</span></a>
+    <a class="tag-pill pill--hardware" href="#" data-tag="hardware"><span>硬體</span><span class="tag-count">13</span></a>
+    <a class="tag-pill pill--cloud" href="#" data-tag="cloud"><span>雲端</span><span class="tag-count">13</span></a>
+    <a class="tag-pill pill--business" href="#" data-tag="business"><span>商業</span><span class="tag-count">10</span></a>
+    <a class="tag-pill pill--policy" href="#" data-tag="policy"><span>政策</span><span class="tag-count">9</span></a>
+    <a class="tag-pill pill--acquisition" href="#" data-tag="acquisition"><span>併購</span><span class="tag-count">7</span></a>
+    <a class="tag-pill pill--science" href="#" data-tag="science"><span>科學</span><span class="tag-count">7</span></a>
+    <a class="tag-pill pill--opensource" href="#" data-tag="opensource"><span>開源</span><span class="tag-count">7</span></a>
+    <a class="tag-pill pill--security" href="#" data-tag="security"><span>資安</span><span class="tag-count">7</span></a>
+    <a class="tag-pill pill--legal" href="#" data-tag="legal"><span>法律</span><span class="tag-count">7</span></a>
+    <a class="tag-pill pill--space" href="#" data-tag="space"><span>太空</span><span class="tag-count">5</span></a>
+    <a class="tag-pill pill--gaming" href="#" data-tag="gaming"><span>遊戲</span><span class="tag-count">4</span></a>
+    <a class="tag-pill pill--robotics" href="#" data-tag="robotics"><span>機器人</span><span class="tag-count">4</span></a>
+    <a class="tag-pill pill--health" href="#" data-tag="health"><span>醫療</span><span class="tag-count">3</span></a>
+    <a class="tag-pill pill--media" href="#" data-tag="media"><span>媒體</span><span class="tag-count">2</span></a>
+  </div>
+</div>
+<div class="tag-overview-divider"><hr></div>
+
+<main class="container">
+
+<!-- ═══════ 今日焦點 ═══════ -->
+<section class="themes-section" id="themes">
+  <h2 class="themes-title">今日焦點主題</h2>
+
+  <div class="theme-group theme-ai">
+    <h3>AI 與大型語言模型</h3>
+    <ul>
+      <li><strong>Amazon 強制要求資深工程師簽核 AI 輔助程式碼變更</strong>，此前多次 AWS 當機事故與 AI 程式碼助手有關 <span class="src">(HN、Ars Technica)</span></li>
+      <li><strong>Anthropic 與美國政府對峙持續升溫</strong>——提起訴訟、遭列黑名單，微軟出面力挺 Anthropic <span class="src">(Stratechery、Ars Technica、The Information、MIT Tech Review)</span></li>
+      <li><strong>Meta 收購 Moltbook</strong>——以 OpenClaw 打造的 AI 代理社群網路 <span class="src">(HN、Ars Technica、數位時代、科技島)</span></li>
+      <li><strong>OpenAI 將 Sora 影片 AI 整合進 ChatGPT</strong>，策略大轉向 <span class="src">(The Information、科技島)</span></li>
+      <li><strong>Yann LeCun 募集 10 億美元</strong>，打造能理解物理世界的 AI <span class="src">(HN、MIT Tech Review)</span></li>
+      <li><strong>Cursor 估值達 500 億美元</strong>，收購 Graphite 和 Autotab 後，雲端代理功能已超越 IDE 本業 <span class="src">(Latent Space)</span></li>
+      <li><strong>騰訊秘密打造 WeChat AI 代理專案</strong>，加入中國 AI 代理競賽 <span class="src">(The Information)</span></li>
+      <li><strong>Gemini 深度整合 Google Workspace</strong>——全面更新文件建立與編輯功能 <span class="src">(Ars Technica、數位時代)</span></li>
+      <li><strong>2026 百大 AI 排行榜：</strong>Gemini 與 Claude 強勢崛起，ChatGPT 週活躍用戶達 9 億 <span class="src">(數位時代/a16z)</span></li>
+    </ul>
+  </div>
+
+  <div class="theme-group theme-hw">
+    <h3>硬體與基礎建設</h3>
+    <ul>
+      <li><strong>Apple MacBook Neo</strong>——搭載 iPhone 處理器的 599 美元筆電評測出爐 <span class="src">(Ars Technica、Stratechery、科技島)</span></li>
+      <li><strong>Intel 展示全同態加密晶片</strong>，可在加密資料上直接運算 <span class="src">(HN)</span></li>
+      <li><strong>聯發科推出新一代 Genio 平台</strong>，鎖定機器人、無人機與工業 AI 應用 <span class="src">(科技島)</span></li>
+      <li><strong>台灣科學園區 2025 年營收破 5.8 兆元新高</strong>——AI 與半導體為最大成長引擎 <span class="src">(科技島)</span></li>
+      <li><strong>NVIDIA GTC 前夕：</strong>行星級規模的代理推論架構 <span class="src">(Latent Space)</span></li>
+    </ul>
+  </div>
+
+  <div class="theme-group theme-dev">
+    <h3>開發者與開源</h3>
+    <ul>
+      <li><strong>Debian 決定不決定 AI 生成貢獻的規範</strong> <span class="src">(HN)</span></li>
+      <li><strong>AI 能改寫開源程式碼——但能改寫授權條款嗎？</strong>法律灰色地帶持續擴大 <span class="src">(Ars Technica)</span></li>
+      <li><strong>Cloudflare 工程師用 AI 代理一週內改寫大部分 Next.js</strong> <span class="src">(Pragmatic Engineer)</span></li>
+      <li><strong>Zig 語言重新設計</strong>——型別解析架構變更 <span class="src">(HN)</span></li>
+      <li><strong>Cloudflare 推出爬蟲端點</strong> <span class="src">(HN)</span></li>
+    </ul>
+  </div>
+
+  <div class="theme-group theme-sci">
+    <h3>科學與太空</h3>
+    <ul>
+      <li><strong>史丹佛大學研發呼吸道感染通用疫苗</strong> <span class="src">(HN)</span></li>
+      <li><strong>NASA 衛星重返大氣層風險超出安全準則</strong> <span class="src">(Ars Technica)</span></li>
+      <li><strong>NASA 與 SpaceX 就登月艙手動控制產生分歧</strong> <span class="src">(Ars Technica)</span></li>
+      <li><strong>Pokemon Go 資料訓練外送機器人</strong>——Niantic AI 子公司使用 300 億張圖片 <span class="src">(MIT Tech Review)</span></li>
+    </ul>
+  </div>
+
+  <div class="theme-group theme-biz">
+    <h3>商業與政策</h3>
+    <ul>
+      <li><strong>EQT 考慮以 60 億美元出售 Linux 先驅 SUSE</strong> <span class="src">(HN)</span></li>
+      <li><strong>General Catalyst 募資 100 億美元</strong>，Glade Brook 完成 10 億美元基金 <span class="src">(The Information)</span></li>
+      <li><strong>Google 搜尋流量下降 40%</strong>——媒體紛紛轉向 AI 聊天機器人 <span class="src">(數位時代)</span></li>
+      <li><strong>Amazon 在 Perplexity 官司中勝訴</strong>——法院對 AI 自動下單踩煞車 <span class="src">(數位時代)</span></li>
+    </ul>
+  </div>
+
+  <div class="theme-group theme-mem">
+    <h3>紀念</h3>
+    <ul>
+      <li><strong>Tony Hoare（1934–2026）</strong>——電腦科學家、快速排序與 CSP 發明者辭世 <span class="src">(HN 第一名，1615 點)</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════ HACKER NEWS ═══════ -->
+<section class="source-section" id="hackernews">
+  <div class="source-header">
+    <h2 class="source-name">Hacker News</h2>
+    <span class="source-url">news.ycombinator.com</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.computationalcomplexity.org/2026/03/tony-hoare-1934-2026.html" target="_blank">Tony Hoare 辭世</a></div><div class="article-orig">Tony Hoare has died</div><div class="article-meta">1615 點、210 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/ai/2026/03/after-outages-amazon-to-make-senior-engineers-sign-off-on-ai-assisted-changes/" target="_blank">連續當機後，Amazon 要求資深工程師必須簽核 AI 輔助的程式碼變更</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--dev">開發</span><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">After outages, Amazon to make senior engineers sign off on AI-assisted changes</div><div class="article-meta">501 點、411 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.axios.com/2026/03/10/meta-facebook-moltbook-agent-social-network" target="_blank">Meta 收購 Moltbook</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--acquisition">併購</span></span></div><div class="article-orig">Meta acquires Moltbook</div><div class="article-meta">453 點、296 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.wired.com/story/yann-lecun-raises-dollar1-billion-to-build-ai-that-understands-the-physical-world/" target="_blank">Yann LeCun 募集 10 億美元打造能理解物理世界的 AI</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--science">科學</span></span></div><div class="article-orig">Yann LeCun raises $1B to build AI that understands the physical world</div><div class="article-meta">388 點、345 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://dnhkng.github.io/posts/rys/" target="_blank">Show HN：我如何用兩張遊戲 GPU 登上 HuggingFace 開源 LLM 排行榜榜首</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--opensource">開源</span><span class="article-tag tag--hardware">硬體</span></span></div><div class="article-orig">Show HN: How I topped the HuggingFace open LLM leaderboard on two gaming GPUs</div><div class="article-meta">342 點、92 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.claudecodecamp.com/p/i-m-building-agents-that-run-while-i-sleep" target="_blank">在我睡覺時運作的 AI 代理</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">Agents that run while I sleep</div><div class="article-meta">274 點、250 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://lwn.net/SubscriberLink/1061544/125f911834966dd0/" target="_blank">Debian 決定不對 AI 生成的貢獻做出決定</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--opensource">開源</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Debian decides not to decide on AI-generated contributions</div><div class="article-meta">300 點、227 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://spectrum.ieee.org/fhe-intel" target="_blank">Intel 展示可在加密資料上運算的晶片</a> <span class="article-tags"><span class="article-tag tag--security">資安</span><span class="article-tag tag--hardware">硬體</span></span></div><div class="article-orig">Intel Demos Chip to Compute with Encrypted Data</div><div class="article-meta">233 點、99 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://ionathan.ch/2026/02/16/angzarr.html" target="_blank">U+237C ⍼ 是方位角</a> <span class="article-tags"><span class="article-tag tag--science">科學</span></span></div><div class="article-orig">U+237C ⍼ Is Azimuth</div><div class="article-meta">211 點、23 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://github.com/RunanywhereAI/rcli" target="_blank">Launch HN：RunAnywhere (YC W26)——Apple Silicon 上更快的 AI 推論</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--hardware">硬體</span></span></div><div class="article-orig">Launch HN: RunAnywhere (YC W26) – Faster AI Inference on Apple Silicon</div><div class="article-meta">196 點、118 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://entropicthoughts.com/rebasing-in-magit" target="_blank">在 Magit 中進行 Rebase</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Rebasing in Magit</div><div class="article-meta">195 點、131 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://developers.cloudflare.com/changelog/post/2026-03-10-br-crawl-endpoint/" target="_blank">Cloudflare 推出爬蟲端點</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Cloudflare crawl endpoint</div><div class="article-meta">194 點、93 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://med.stanford.edu/news/all-news/2026/02/universal-vaccine.html" target="_blank">對抗呼吸道感染與過敏原的通用疫苗</a> <span class="article-tags"><span class="article-tag tag--science">科學</span><span class="article-tag tag--health">醫療</span></span></div><div class="article-orig">Universal vaccine against respiratory infections and allergens</div><div class="article-meta">166 點、62 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://github.com/steelbrain/ffmpeg-over-ip" target="_blank">FFmpeg-over-IP——連接遠端 FFmpeg 伺服器</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">FFmpeg-over-IP – Connect to remote FFmpeg servers</div><div class="article-meta">147 點、52 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://twitter.com/rebane2001/status/2031037389347406054" target="_blank">SSH 秘密選單</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">SSH Secret Menu</div><div class="article-meta">111 點、41 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://idealloc.me/posts/we-are-building-data-breach-machines-and-nobody-cares/" target="_blank">我們正在打造資料外洩機器，卻沒人在乎</a> <span class="article-tags"><span class="article-tag tag--security">資安</span></span></div><div class="article-orig">We are building data breach machines and nobody cares</div><div class="article-meta">104 點、40 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bloomberg.com/news/articles/2026-03-06/roblox-s-teen-millionaires-are-disrupting-the-gaming-industry" target="_blank">Roblox 正在造就青少年百萬富翁</a> <span class="article-tags"><span class="article-tag tag--business">商業</span><span class="article-tag tag--gaming">遊戲</span></span></div><div class="article-orig">Roblox is minting teen millionaires</div><div class="article-meta">92 點、88 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.workshoplabs.ai/blog/open-weights-open-training" target="_blank">開放權重不等於開放訓練</a> <span class="article-tags"><span class="article-tag tag--opensource">開源</span></span></div><div class="article-orig">Open Weights isn't Open Training</div><div class="article-meta">89 點、28 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://news.ycombinator.com/item?id=47328034" target="_blank">Apple 開發者憑證伺服器疑似當機？</a> <span class="article-tags"><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Tell HN: Apple development certificate server seems down?</div><div class="article-meta">80 點、31 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://ziglang.org/devlog/2026/#2026-03-10" target="_blank">Zig 語言——型別解析重新設計與語言變更</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Zig – Type Resolution Redesign and Language Changes</div><div class="article-meta">76 點、17 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API" target="_blank">Invoker Commands API</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-meta">71 點、12 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.raspberrypi.com/news/exploring-the-ocean-with-raspberry-pi-powered-marine-robots/" target="_blank">用 Raspberry Pi 驅動的海洋機器人探索海洋</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span><span class="article-tag tag--robotics">機器人</span></span></div><div class="article-orig">Exploring the ocean with Raspberry Pi–powered marine robots</div><div class="article-meta">66 點、8 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://news.ycombinator.com/item?id=47324296" target="_blank">Launch HN：Didit (YC W26)——身分驗證界的 Stripe</a></div><div class="article-orig">Launch HN: Didit (YC W26) – Stripe for Identity Verification</div><div class="article-meta">59 點、53 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://github.com/torlando-tech/columba" target="_blank">透過藍牙低功耗、TCP 或 Reticulum 建立 Mesh 網路</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Mesh over Bluetooth LE, TCP, or Reticulum</div><div class="article-meta">58 點、6 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://milk.com/wall-o-shame/bucket.html" target="_blank">史上最大油脂火災（1994）</a></div><div class="article-orig">Mother of All Grease Fires (1994)</div><div class="article-meta">49 點、16 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.jsbarretto.com/post/text-editor" target="_blank">自己寫一個文字編輯器，然後每天用它</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Writing my own text editor, and daily-driving it</div><div class="article-meta">36 點、7 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.reuters.com/business/eqt-eyes-potential-6-billion-sale-linux-pioneer-suse-sources-say-2026-03-09" target="_blank">EQT 考慮以 60 億美元出售 Linux 先驅 SUSE</a> <span class="article-tags"><span class="article-tag tag--opensource">開源</span><span class="article-tag tag--acquisition">併購</span></span></div><div class="article-orig">EQT eyes potential $6B sale of Linux pioneer SUSE</div><div class="article-meta">30 點、8 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bippy.dev/" target="_blank">Bippy：React 內部機制工具包</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Bippy: React Internals Toolkit</div><div class="article-meta">27 點、6 則留言</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://github.com/gcv/julia-snail" target="_blank">Julia Snail——類似 Clojure CIDER 的 Emacs Julia 開發環境</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Julia Snail – An Emacs Development Environment for Julia</div><div class="article-meta">23 點</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.mazedtales.org/" target="_blank">康瓦爾傳統故事，附故事地點地圖</a></div><div class="article-orig">Traditional tales from Cornwall, with maps for stories' locations</div><div class="article-meta">4 點</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ STRATECHERY ═══════ -->
+<section class="source-section" id="stratechery">
+  <div class="source-header">
+    <h2 class="source-name">Stratechery</h2>
+    <span class="source-badge badge--paywall">付費牆</span>
+    <span class="source-url">stratechery.com</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://stratechery.com/2026/copilot-cowork-anthropics-integration-microsofts-new-bundle/" target="_blank">Copilot Cowork、Anthropic 的整合、微軟的新套裝方案</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">Copilot Cowork, Anthropic's Integration, Microsoft's New Bundle</div><div class="article-meta">2026 年 3 月 10 日</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://stratechery.com/2026/anthropic-and-alignment/" target="_blank">Anthropic 與對齊問題</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">Anthropic and Alignment</div><div class="article-meta">Anthropic 與國防部陷入對峙；雖然公司的擔憂合理，但其立場難以被容忍且與現實脫節。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://stratechery.com/2026/technological-scale-and-government-control-paramount-outbids-netflix-for-warner-bros/" target="_blank">科技規模與政府管控、Paramount 競標勝過 Netflix 拿下華納兄弟</a> <span class="article-tags"><span class="article-tag tag--acquisition">併購</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">Technological Scale and Government Control, Paramount Outbids Netflix for Warner Bros.</div><div class="article-meta">為什麼政府不是科技公司的首要客戶？Netflix 對於被搶標是否反而鬆了口氣？</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://stratechery.com/2026/anthropics-skyrocketing-revenue-a-contract-compromise-nvidia-earnings/" target="_blank">Anthropic 營收飛速成長、合約妥協的可能、Nvidia 財報</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--hardware">硬體</span><span class="article-tag tag--business">商業</span></span></div><div class="article-orig">Anthropic's Skyrocketing Revenue, A Contract Compromise?, Nvidia Earnings</div><div class="article-meta">Anthropic 的企業業務達到脫離速度；AI 代理大幅提升 Nvidia 晶片需求。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://stratechery.com/2026/an-interview-with-gregory-allen-about-anthropic-and-the-u-s-government/" target="_blank">專訪 Gregory Allen：談 Anthropic 與美國政府</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">An Interview with Gregory Allen About Anthropic and the U.S. Government</div><div class="article-meta">AI 與核武的類比、軍方自主武器的使用現況。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://stratechery.com/2026/higher-powers-and-lower-macs/" target="_blank">2026.10：更高的權力與更低價的 Mac</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span></span></div><div class="article-orig">2026.10: Higher Powers and Lower Macs</div><div class="article-meta">本週 Stratechery：Apple 以 MacBook Neo 進軍平價市場。</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ BENEDICT EVANS ═══════ -->
+<section class="source-section" id="benedict">
+  <div class="source-header">
+    <h2 class="source-name">Benedict Evans</h2>
+    <span class="source-badge badge--limited">受限</span>
+    <span class="source-url">ben-evans.com/newsletter</span>
+  </div>
+  <div class="source-note">電子報頁面被 Cloudflare 驗證機制阻擋。Benedict Evans 每週發行付費電子報，分析科技界重要動態。訂閱費用每年 150 美元，讀者約 20 萬人。</div>
+</section>
+
+<!-- ═══════ THE INFORMATION ═══════ -->
+<section class="source-section" id="theinformation">
+  <div class="source-header">
+    <h2 class="source-name">The Information</h2>
+    <span class="source-badge badge--paywall">付費牆</span>
+    <span class="source-url">theinformation.com</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/articles/openai-plans-launch-sora-video-ai-chatgpt-strategy-shift" target="_blank">OpenAI 計畫將 Sora 影片 AI 整合進 ChatGPT，策略大轉向</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">OpenAI Plans to Launch Sora Video AI in ChatGPT in Strategy Shift</div><div class="article-meta">在推出 Sora 獨立 App 五個月後，OpenAI 決定將影片 AI 功能整合至 ChatGPT。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/articles/tencent-joins-chinas-ai-agent-race-top-secret-wechat-project" target="_blank">騰訊以「最高機密」微信專案加入中國 AI 代理競賽</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">Tencent Joins China's AI Agent Race With 'Top-Secret' WeChat Project</div><div class="article-meta">騰訊在微信內打造 AI 代理。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/articles/org-chart-microsoft-legal-staff-girding-cloud-bundling-suits" target="_blank">組織圖：微軟法務團隊備戰雲端綁售訴訟</a> <span class="article-tags"><span class="article-tag tag--legal">法律</span><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Org Chart: The Microsoft Legal Staff Girding for Cloud-Bundling Suits</div><div class="article-meta">微軟法務團隊因應反壟斷挑戰。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/newsletters/the-briefing/oracles-upbeat-quarter-calms-investors" target="_blank">Oracle 樂觀財報安撫投資人</a> <span class="article-tags"><span class="article-tag tag--business">商業</span></span></div><div class="article-orig">Oracle's Upbeat Quarter Calms Investors</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/newsletters/applied-ai/microsoft-doubles-seat-based-pricing-ai" target="_blank">微軟加倍押注 AI 按席位計費定價</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--business">商業</span></span></div><div class="article-orig">Microsoft Doubles Down on Seat-Based Pricing For AI</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/briefings/chinas-cybersecurity-agency-issues-security-warning-openclaw" target="_blank">中國網路安全機構針對 OpenClaw 發出安全警告</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--security">資安</span></span></div><div class="article-orig">China's Cybersecurity Agency Issues Security Warning About OpenClaw</div><div class="article-meta">OpenClaw 在中國大受歡迎。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/briefings/spacex-investor-glade-brook-closes-1-billion-fund" target="_blank">General Catalyst 募資 100 億美元；SpaceX 投資方 Glade Brook 完成 10 億美元基金</a> <span class="article-tags"><span class="article-tag tag--space">太空</span><span class="article-tag tag--business">商業</span></span></div><div class="article-orig">General Catalyst Raising $10 Billion; SpaceX Backer Glade Brook Closes $1 Billion</div><div class="article-meta">逆勢挺進，不受 VC 募資寒冬影響。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/briefings/microsoft-backs-anthropics-lawsuit-pentagon" target="_blank">微軟力挺 Anthropic 對五角大廈的訴訟</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--legal">法律</span><span class="article-tag tag--science">科學</span></span></div><div class="article-orig">Microsoft Backs Anthropic's Lawsuit Against Pentagon</div><div class="article-meta">Google 和 OpenAI 的研究人員也提交了支持 Anthropic 立場的法庭意見書。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.theinformation.com/briefings/sequoia-partner-ex-meta-executive-raising-1-billion-new-venture" target="_blank">Sequoia 合夥人、前 Meta 高管募集逾 10 億美元成立新公司</a> <span class="article-tags"><span class="article-tag tag--business">商業</span></span></div><div class="article-orig">Sequoia Partner, Ex-Meta Executive Raising Over $1 Billion for New Venture</div><div class="article-meta">Ravi Gupta 與 John Hegeman 共同創辦 Ithaca Holdings。</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ 務實工程師 ═══════ -->
+<section class="source-section" id="pragmatic">
+  <div class="source-header">
+    <h2 class="source-name">The Pragmatic Engineer</h2>
+    <span class="source-url">blog.pragmaticengineer.com</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/the-pulse-cloudflare-rewrites-next-js-as-ai-rewrites-commercial-open-source/" target="_blank">脈動：Cloudflare 改寫 Next.js，AI 正在改寫商業開源</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--opensource">開源</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">The Pulse: Cloudflare Rewrites Next.js as AI Rewrites Commercial Open Source</div><div class="article-meta">Cloudflare 的工程師用 AI 代理在一週內改寫了大部分 Vercel 的 Next.js。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/i-replaced-a-120-year-micro-saas-in-20-minutes-with-llm-generated-code/" target="_blank">我用 LLM 生成的程式碼在 20 分鐘內取代了年費 120 美元的 Micro-SaaS</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">I Replaced a $120/year Micro-SaaS in 20 Minutes with LLM-Generated Code</div><div class="article-meta">對那些「寫完就不更新」的 SaaS 來說，這是壞消息嗎？</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/the-grief-when-ai-writes-most-of-the-code/" target="_blank">當 AI 寫了大部分程式碼時的哀傷</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">The Grief When AI Writes Most of the Code</div><div class="article-meta">當 AI 撰寫幾乎所有程式碼時，軟體工程會何去何從？</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/the-pulse-cloudflares-latest-outage/" target="_blank">脈動：Cloudflare 最新當機事件</a> <span class="article-tags"><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">The Pulse: Cloudflare's Latest Outage</div><div class="article-meta">大規模 Cloudflare 當機，起因於即時全球部署的設定變更。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/the-pulse-could-a-5-day-rto-be-around-the-corner-for-big-tech/" target="_blank">脈動：大型科技公司即將實施每週五天進辦公室？</a></div><div class="article-orig">The Pulse: Could a 5-day RTO be around the corner for Big Tech?</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/new-trend-programming-by-kicking-off-parallel-ai-agents/" target="_blank">新趨勢：同時啟動多個平行 AI 代理來寫程式</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">New trend: programming by kicking off parallel AI agents</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/stack-overflow-is-almost-dead/" target="_blank">Stack Overflow 幾乎已經死了</a> <span class="article-tags"><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Stack Overflow is almost dead</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://blog.pragmaticengineer.com/cursor-makes-developers-less-effective/" target="_blank">Cursor 讓開發者效率變差？</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">Cursor makes developers less effective?</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ 高擴展性 ═══════ -->
+<section class="source-section" id="highscalability">
+  <div class="source-header">
+    <h2 class="source-name">High Scalability</h2>
+    <span class="source-badge badge--inactive">已停更</span>
+    <span class="source-url">highscalability.com</span>
+  </div>
+  <div class="source-note">網站自 2024 年中起似乎已停止更新。以下為近期存檔文章。</div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://highscalability.com/untitled-2/" target="_blank">Kafka 入門 101</a> <span class="article-tags"><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Kafka 101</div><div class="article-meta">Apache Kafka 概覽與內部機制。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://highscalability.com/brief-history-of-scaling-uber/" target="_blank">Uber 擴展簡史</a> <span class="article-tags"><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Brief History of Scaling Uber</div><div class="article-meta">工程擴展性故事。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://highscalability.com/behind-aws-s3s-massive-scale/" target="_blank">AWS S3 大規模架構揭秘</a> <span class="article-tags"><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Behind AWS S3's Massive Scale</div><div class="article-meta">深入剖析 S3 架構。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://highscalability.com/gossip-protocol-explained/" target="_blank">Gossip 協議詳解</a></div><div class="article-orig">Gossip Protocol Explained</div><div class="article-meta">分散式系統模式。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://highscalability.com/lessons-learned-running-presto-at-meta-scale/" target="_blank">在 Meta 規模營運 Presto 的經驗教訓</a> <span class="article-tags"><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Lessons Learned Running Presto at Meta Scale</div><div class="article-meta">Meta 使用 Presto 的經驗。</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ PAPERS WE LOVE ═══════ -->
+<section class="source-section" id="pwl">
+  <div class="source-header">
+    <h2 class="source-name">Papers We Love</h2>
+    <span class="source-badge badge--community">社群</span>
+    <span class="source-url">paperswelove.org</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://paperswelove.org/videos/rylan-talerico-on-zep-a-temporal-knowledge-graph-architecture-for-agent-memory-p/" target="_blank">Rylan Talerico 談 Zep：用於代理記憶的時序知識圖譜架構</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">Rylan Talerico on Zep: A Temporal Knowledge Graph Architecture for Agent Memory</div><div class="article-meta">2025 年 12 月，PWL NYC — <a href="https://arxiv.org/pdf/2501.13956" target="_blank">論文連結</a></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://paperswelove.org/videos/michael-vaughn-on-exe-automatically-generating-inputs-of-death-pwl-nyc/" target="_blank">Michael Vaughn 談 EXE：自動產生致命輸入</a></div><div class="article-orig">Michael Vaughn on EXE: Automatically Generating Inputs of Death</div><div class="article-meta">2025 年 10 月，PWL NYC — <a href="https://web.stanford.edu/~engler/exe-ccs-06.pdf" target="_blank">論文連結</a></div></div></li>
+  </ol>
+  <div class="source-note" style="margin-top:16px">活躍社群，全球共 53 個分會（西雅圖、舊金山、紐約、倫敦、柏林、新加坡等）。</div>
+</section>
+
+<!-- ═══════ LATENT SPACE ═══════ -->
+<section class="source-section" id="latentspace">
+  <div class="source-header">
+    <h2 class="source-name">Latent Space</h2>
+    <span class="source-url">latent.space · 超過 173,000 位訂閱者</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.latent.space/p/nvidia-brev-dynamo" target="_blank">NVIDIA 的 AI 工程師：行星級規模的代理推論與「光速」架構</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--hardware">硬體</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">NVIDIA's AI Engineers: Agent Inference at Planetary Scale and "Speed of Light"</div><div class="article-meta">NVIDIA 在 GTC 前夕推出特別節目。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.latent.space/p/cursor-third-era" target="_blank">Cursor 的第三紀元：雲端代理</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--business">商業</span><span class="article-tag tag--acquisition">併購</span></span></div><div class="article-orig">Cursor's Third Era: Cloud Agents</div><div class="article-meta">估值 500 億美元的 Agent Lab 收購 Graphite 和 Autotab；雲端代理已超越傳統 IDE 用例。（3 月 5 日）</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.latent.space/p/box" target="_blank">每個代理都需要一個盒子——Box 執行長 Aaron Levie</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">Every Agent Needs a Box — Aaron Levie, Box</div><div class="article-meta">Box 執行長談企業 AI 代理。（3 月 4 日）</div></div></li>
+  </ol>
+  <div class="popular-list">
+    <h4>最受歡迎</h4>
+    <ul>
+      <li><a href="https://www.latent.space/p/2025-papers" target="_blank">2025 AI 工程師閱讀清單</a><span class="orig">The 2025 AI Engineer Reading List</span> — 633 個讚</li>
+      <li><a href="https://www.latent.space/p/figma" target="_blank">品味就是你的護城河——Figma 的 Dylan Field</a><span class="orig">Taste is your moat — with Dylan Field, Figma</span></li>
+      <li><a href="https://www.latent.space/p/gpt-5-review" target="_blank">GPT-5 上手體驗：歡迎來到石器時代</a><span class="orig">GPT-5 Hands-On: Welcome to the Stone Age</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════ THE NEURON ═══════ -->
+<section class="source-section" id="neuron">
+  <div class="source-header">
+    <h2 class="source-name">The Neuron</h2>
+    <span class="source-url">theneuron.ai · 超過 675,000 位訂閱者</span>
+  </div>
+  <div class="source-note">專注於 AI 趨勢、工具與實用指南的電子報。</div>
+  <div class="tool-grid">
+    <div class="tool-card"><div class="tool-card-label">會議工具</div><div class="tool-card-items">Granola（無機器人 AI 筆記本）、Otter AI</div></div>
+    <div class="tool-card"><div class="tool-card-label">開發者工具</div><div class="tool-card-items">Windsurf（AI 優先 IDE）、v0 by Vercel</div></div>
+    <div class="tool-card"><div class="tool-card-label">AI 代理</div><div class="tool-card-items">Project Astra (Google DeepMind)、OpenAI Operator、Manus</div></div>
+    <div class="tool-card"><div class="tool-card-label">音訊工具</div><div class="tool-card-items">ElevenLabs、Descript、Adobe Podcast</div></div>
+    <div class="tool-card"><div class="tool-card-label">內容創作</div><div class="tool-card-items">Wondercraft（文字轉 Podcast）</div></div>
+  </div>
+</section>
+
+<!-- ═══════ MIT 科技評論 ═══════ -->
+<section class="source-section" id="mittr">
+  <div class="source-header">
+    <h2 class="source-name">MIT 科技評論</h2>
+    <span class="source-url">technologyreview.com</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technologyreview.com/2026/03/10/1134099/how-pokemon-go-is-helping-robots-deliver-pizza-on-time/" target="_blank">Pokemon Go 如何賦予外送機器人精準到英寸的世界觀</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--robotics">機器人</span><span class="article-tag tag--gaming">遊戲</span></span></div><div class="article-orig">How Pokemon Go is giving delivery robots an inch-perfect view of the world</div><div class="article-meta">Niantic 的 AI 子公司使用 300 億張玩家圖片訓練世界模型。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technologyreview.com/2026/03/09/1134063/how-ai-is-turning-the-iran-conflict-into-theater/" target="_blank">AI 如何將伊朗衝突變成一場「作秀」</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">How AI is turning the Iran conflict into theater</div><div class="article-meta">伊朗衝突中的 AI 生成宣傳。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technologyreview.com/2026/03/06/1134012/is-the-pentagon-allowed-to-surveil-americans-with-ai/" target="_blank">五角大廈可以用 AI 監控美國人嗎？</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--security">資安</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">Is the Pentagon allowed to surveil Americans with AI?</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technologyreview.com/2026/03/05/1133960/wildfire-prevention-limits/" target="_blank">野火預防做到什麼程度算過頭？</a> <span class="article-tags"><span class="article-tag tag--science">科學</span></span></div><div class="article-orig">How much wildfire prevention is too much?</div><div class="article-meta">新創公司聲稱能阻止閃電來預防野火。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technologyreview.com/2026/03/05/1133962/online-harassment-is-entering-its-ai-era/" target="_blank">網路騷擾正進入 AI 時代</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--security">資安</span></span></div><div class="article-orig">Online harassment is entering its AI era</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technologyreview.com/2026/03/02/1133850/openais-compromise-with-the-pentagon-is-what-anthropic-feared/" target="_blank">OpenAI 與五角大廈的「妥協」正是 Anthropic 所擔心的</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">OpenAI's "compromise" with the Pentagon is what Anthropic feared</div></div></li>
+  </ol>
+  <div class="popular-list">
+    <h4>最受歡迎</h4>
+    <ul>
+      <li><a href="https://www.technologyreview.com/2026/02/10/1132577/a-quitgpt-campaign-is-urging-people-to-cancel-chatgpt-subscriptions/" target="_blank">「QuitGPT」運動呼籲退訂 ChatGPT</a><span class="orig">A "QuitGPT" campaign is urging people to cancel their ChatGPT subscriptions</span></li>
+      <li><a href="https://www.technologyreview.com/2026/02/06/1132448/moltbook-was-peak-ai-theater/" target="_blank">Moltbook 是 AI 作秀的巔峰</a><span class="orig">Moltbook was peak AI theater</span></li>
+      <li><a href="https://www.technologyreview.com/2026/01/12/1129782/ai-large-language-models-biology-alien-autopsy/" target="_blank">把 LLM 當外星人研究的新一代生物學家</a><span class="orig">Meet the new biologists treating LLMs like aliens</span></li>
+      <li><a href="https://www.technologyreview.com/2026/01/22/1131661/yann-lecuns-new-venture-ami-labs/" target="_blank">Yann LeCun 的新公司是對大型語言模型的逆勢押注</a><span class="orig">Yann LeCun's new venture is a contrarian bet against large language models</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════ ARS TECHNICA ═══════ -->
+<section class="source-section" id="arstechnica">
+  <div class="source-header">
+    <h2 class="source-name">Ars Technica</h2>
+    <span class="source-url">arstechnica.com</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/gadgets/2026/03/apple-macbook-neo-review-can-a-mac-get-by-with-an-iphones-processor-inside/" target="_blank">Apple MacBook Neo 評測：搭載 iPhone 處理器的 Mac 夠用嗎？</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-orig">Apple MacBook Neo review: Can a Mac get by with an iPhone's processor inside?</div><div class="article-meta">599 美元筆電評測。259 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/ai/2026/03/after-outages-amazon-to-make-senior-engineers-sign-off-on-ai-assisted-changes/" target="_blank">連續當機後，Amazon 要求資深工程師簽核 AI 輔助的變更</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--dev">開發</span><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">After outages, Amazon to make senior engineers sign off on AI-assisted changes</div><div class="article-meta">AWS 至少發生兩起與 AI 程式碼助手相關的事故。158 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/ai/2026/03/meta-acquires-moltbook-the-ai-agent-social-network/" target="_blank">Meta 收購 Moltbook——AI 代理社群網路</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--acquisition">併購</span></span></div><div class="article-orig">Meta acquires Moltbook, the AI agent social network</div><div class="article-meta">以 OpenClaw 打造的爆紅社群平台。66 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/ai/2026/03/ai-can-rewrite-open-source-code-but-can-it-rewrite-the-license-too/" target="_blank">AI 能改寫開源程式碼——但能改寫授權條款嗎？</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--opensource">開源</span><span class="article-tag tag--legal">法律</span></span></div><div class="article-orig">AI can rewrite open source code—but can it rewrite the license, too?</div><div class="article-meta">「逆向工程」還是「衍生著作」的法律問題。95 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/tech-policy/2026/03/anthropic-sues-us-over-blacklisting-white-house-calls-firm-radical-left-woke/" target="_blank">Anthropic 控告美國政府將其列入黑名單；白宮稱其為「激進左翼覺醒派」</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--security">資安</span><span class="article-tag tag--legal">法律</span></span></div><div class="article-orig">Anthropic sues US over blacklisting; White House calls firm "radical left, woke"</div><div class="article-meta">Anthropic 因反對自主武器和大規模監控遭到列入黑名單。104 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/ai/2026/03/google-backtracks-on-ai-search-in-photos-adds-toggle-for-fast-classic-search/" target="_blank">在用戶抱怨後，Google 讓關閉 Photos 中的生成式 AI 搜尋變得更容易</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-orig">After complaints, Google will make it easier to disable gen AI search in Photos</div><div class="article-meta">30 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/ai/2026/03/gemini-burrows-deeper-into-google-workspace-with-revamped-document-creation-and-editing/" target="_blank">Gemini 更深入整合 Google Workspace，改進文件建立與編輯功能</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-orig">Gemini burrows deeper into Google Workspace with revamped document creation and editing</div><div class="article-meta">33 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/space/2026/03/nasa-and-spacex-disagree-about-manual-controls-for-lunar-lander/" target="_blank">NASA 與 SpaceX 就登月艙手動控制產生分歧</a> <span class="article-tags"><span class="article-tag tag--space">太空</span></span></div><div class="article-orig">NASA and SpaceX disagree about manual controls for lunar lander</div><div class="article-meta">130 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/space/2026/03/nasa-approved-a-safety-waiver-for-this-weeks-reentry-of-van-allen-probe/" target="_blank">NASA 衛星重返大氣層風險超出自身安全準則</a> <span class="article-tags"><span class="article-tag tag--space">太空</span></span></div><div class="article-orig">Reentry of NASA satellite will exceed the agency's own risk guidelines</div><div class="article-meta">25 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/health/2026/03/fda-contradicts-trump-admin-declines-to-approve-generic-drug-for-autism/" target="_blank">FDA 反駁川普政府，拒絕批准自閉症學名藥</a> <span class="article-tags"><span class="article-tag tag--health">醫療</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">FDA contradicts Trump admin, declines to approve generic drug for autism</div><div class="article-meta">51 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/science/2026/03/ig-nobels-ceremony-moves-to-europe-over-security-concerns/" target="_blank">搞笑諾貝爾獎典禮因安全顧慮移至歐洲舉辦</a> <span class="article-tags"><span class="article-tag tag--security">資安</span><span class="article-tag tag--science">科學</span></span></div><div class="article-orig">Ig Nobels ceremony moves to Europe over security concerns</div><div class="article-meta">209 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/gaming/2026/03/it-doesnt-feel-safe-many-international-game-developers-plan-to-skip-gdc-in-us/" target="_blank">「感覺不安全」——許多國際遊戲開發者計畫跳過在美國舉辦的 GDC</a> <span class="article-tags"><span class="article-tag tag--gaming">遊戲</span></span></div><div class="article-orig">"It doesn't feel safe"—Many international game developers plan to skip GDC in US</div><div class="article-meta">454 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/cars/2026/03/these-new-winter-tires-have-studs-that-retract-as-it-warms-up/" target="_blank">這款新冬季輪胎的釘子會隨氣溫升高自動縮回</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span></span></div><div class="article-orig">These new winter tires have studs that retract as it warms up</div><div class="article-meta">111 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/space/2026/03/after-years-of-missteps-blue-origin-to-finally-offer-meaningful-stock-options/" target="_blank">落後業界多年後，Blue Origin 終於推出有意義的股票選擇權方案</a> <span class="article-tags"><span class="article-tag tag--space">太空</span><span class="article-tag tag--business">商業</span></span></div><div class="article-orig">After falling far behind, Blue Origin creates new stock option plan</div><div class="article-meta">128 則留言。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/gadgets/2026/03/testing-apples-2026-16-inch-macbook-pro-m5-max-and-its-new-performance-cores/" target="_blank">測試 Apple 2026 年 16 吋 MacBook Pro M5 Max 及其全新「效能」核心</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span></span></div><div class="article-orig">Testing Apple's 2026 16-inch MacBook Pro, M5 Max, and its new "performance" cores</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://arstechnica.com/tech-policy/2026/03/nintendo-sues-for-full-tariff-refund-after-backlash-over-price-hikes/" target="_blank">任天堂起訴阻止川普迴避全額關稅退款</a> <span class="article-tags"><span class="article-tag tag--legal">法律</span><span class="article-tag tag--gaming">遊戲</span><span class="article-tag tag--policy">政策</span></span></div><div class="article-orig">Nintendo sues to prevent Trump from dodging full tariff refunds</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ 數位時代 ═══════ -->
+<section class="source-section" id="bnext">
+  <div class="source-header">
+    <h2 class="source-name">數位時代 <span style="font-family:var(--font-en);font-size:.6em;font-weight:500;color:var(--ink-tertiary)">Business Next</span></h2>
+    <span class="source-badge badge--chinese">中文</span>
+    <span class="source-url">bnext.com.tw</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">2026百大AI排行榜！Gemini與Claude強勢崛起，a16z報告揭5變局：誰能打造App生態，誰就是贏家！</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-meta">ChatGPT 週活躍用戶已達 9 億，競爭關鍵在於誰能將AI整合進日常工作流。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/digitalskill" target="_blank">這樣用Gemini，發揮最大潛力！3大實戰場景，教你把Google AI嵌進工作流程</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div><div class="article-meta">Google AI 實戰教學。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/entrepreneurship" target="_blank">認識「最安靜卻最成功」的AI公司：估值150億美元，卻叫工程師自己掃地？</a> <span class="article-tags"><span class="article-tag tag--business">商業</span><span class="article-tag tag--dev">開發</span></span></div><div class="article-meta">低調但估值達150億美元的AI公司。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/digitalskill" target="_blank">NotebookLM超強用法！MIT研究生靠「3個關鍵提問指令」，48小時快速學懂一學期課程</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--science">科學</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">Amazon 打贏 Perplexity 官司：在AI 代理「自動下單」時代，法院為何要踩煞車？</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--legal">法律</span><span class="article-tag tag--cloud">雲端</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/digitalskill" target="_blank">Hugging Face推線上課！LLM、AI代理、MCP···免費學，完成還能拿證書</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--opensource">開源</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">Google搜尋掉4成，媒體卻相繼推出聊天機器人！一次盤點《金融時報》、《彭博社》大轉型計畫</a> <span class="article-tags"><span class="article-tag tag--robotics">機器人</span><span class="article-tag tag--media">媒體</span></span></div><div class="article-meta">Google搜尋流量下降40%，媒體轉型AI聊天機器人。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">一宗700萬人的訴訟，挑戰整個AI產業！「RSL標準」能補回逝去的流量金礦嗎？</a> <span class="article-tags"><span class="article-tag tag--legal">法律</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">AI引爆「Google Zero」流量危機！內容業者策略大轉向</a> <span class="article-tags"><span class="article-tag tag--media">媒體</span></span></div><div class="article-meta">增加人物專訪或「打不過就加入」。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">Google Workspace 大升級：Gemini 進駐 Docs、Sheets、Slides、Drive</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--cloud">雲端</span></span></div><div class="article-meta">正式進入「AI 自己寫」時代。</div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.bnext.com.tw/categories/ai" target="_blank">祖克柏收購Moltbook！吃下「AI代理版Reddit」</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--acquisition">併購</span></span></div><div class="article-meta">兩位創辦人進駐Meta超級智慧實驗室。</div></div></li>
+  </ol>
+</section>
+
+<!-- ═══════ 科技島 ═══════ -->
+<section class="source-section" id="technice">
+  <div class="source-header">
+    <h2 class="source-name">科技島 <span style="font-family:var(--font-en);font-size:.6em;font-weight:500;color:var(--ink-tertiary)">TechNice</span></h2>
+    <span class="source-badge badge--chinese">中文</span>
+    <span class="source-url">technice.com.tw</span>
+  </div>
+  <ol class="article-list">
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/experience/enterprise/208884/" target="_blank">聯發科推新一代Genio平台 鎖定機器人、無人機與工業AI應用</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span><span class="article-tag tag--robotics">機器人</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/experience/gov/208942/" target="_blank">科學園區2025年營收破5.8兆元新高 AI與半導體成最大成長引擎</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span><span class="article-tag tag--business">商業</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/issues/208945/" target="_blank">影音新紀元！OpenAI傳將整合Sora與ChatGPT 挑戰Meta、Google地位</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/issues/biotech/208938/" target="_blank">攻女性健康市場！Whoop推出新血液檢測組合 還可預測生理期</a> <span class="article-tags"><span class="article-tag tag--health">醫療</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/issues/ai/208902/" target="_blank">數學有救了！ChatGPT推70款動態圖表 讓你更快懂數理概念</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/3c/208921/" target="_blank">599美元震撼市場！外媒評測MacBook Neo：體驗極佳的平價入門神機</a> <span class="article-tags"><span class="article-tag tag--hardware">硬體</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/technology/space/208905/" target="_blank">震撼夜空！隕石火球劃破德國科布倫茲夜空 砸穿屋頂驚魂一刻</a> <span class="article-tags"><span class="article-tag tag--space">太空</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/issues/ai/208894/" target="_blank">Meta收購AI代理社群平台Moltbook！延攬創辦人加入超級智慧實驗室</a> <span class="article-tags"><span class="article-tag tag--ai">AI</span><span class="article-tag tag--acquisition">併購</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/opinion/207736/" target="_blank">陸資掛牌潮 全球記憶體版圖重構下的台廠生存戰</a> <span class="article-tags"><span class="article-tag tag--policy">政策</span></span></div></div></li>
+    <li class="article-item"><span class="article-num"></span><div class="article-body"><div class="article-title"><a href="https://www.technice.com.tw/opinion/207732/" target="_blank">從矽盾跨向矽盛世 解析台美簽署戰略宣言對全球算力霸權的影響</a> <span class="article-tags"><span class="article-tag tag--policy">政策</span></span></div></div></li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  科技新聞監測 · 產生時間 2026-03-11 · 13 個來源 · 資料透過 Firecrawl 擷取
+</footer>
+
+<script>
+/* ── TOC active highlight ── */
+const sections = document.querySelectorAll('.source-section, .themes-section');
+const tocLinks = document.querySelectorAll('.toc-inner a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+sections.forEach(s => { if (s.id) observer.observe(s); });
+
+/* ── Tag pill click-to-filter ── */
+let activeTag = null;
+document.querySelectorAll('.tag-pill').forEach(pill => {
+  pill.addEventListener('click', e => {
+    e.preventDefault();
+    const tag = pill.dataset.tag;
+    const tagClass = 'tag--' + tag;
+    if (activeTag === tag) {
+      // Deactivate — show all
+      activeTag = null;
+      document.querySelectorAll('.tag-pill').forEach(p => p.style.opacity = '');
+      document.querySelectorAll('.article-item').forEach(item => {
+        item.style.display = '';
+        item.style.opacity = '';
+      });
+      document.querySelectorAll('.source-section').forEach(s => s.style.display = '');
+      return;
+    }
+    activeTag = tag;
+    // Dim other pills
+    document.querySelectorAll('.tag-pill').forEach(p => {
+      p.style.opacity = p.dataset.tag === tag ? '1' : '.35';
+    });
+    // Show/hide articles
+    document.querySelectorAll('.source-section').forEach(sec => {
+      const items = sec.querySelectorAll('.article-item');
+      let anyVisible = false;
+      items.forEach(item => {
+        const hasTag = item.querySelector('.' + tagClass);
+        item.style.display = hasTag ? '' : 'none';
+        if (hasTag) anyVisible = true;
+      });
+      // Hide entire section if no matching articles (but keep non-article sections visible)
+      if (items.length > 0) {
+        sec.style.display = anyVisible ? '' : 'none';
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
